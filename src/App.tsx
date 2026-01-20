@@ -1,26 +1,29 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { Container } from '@mui/material';
+import { AppDispatch } from './store';
+import { loadImages } from './store/slices/imagesSlice';
+import Header from './components/Header/Header';
+import FilterBar from './components/Filters/FilterBar';
+import ImageTable from './components/Table/ImageTable';
+import CustomPagination from './components/Pagination/CustomPagination';
 import './App.css';
 
-function App() {
+const App: React.FC = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
+  useEffect(() => {
+    dispatch(loadImages());
+  }, [dispatch]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Container maxWidth="xl" sx={{ py: 3 }}>
+      <Header />
+      <FilterBar />
+      <ImageTable />
+      <CustomPagination />
+    </Container>
   );
-}
+};
 
 export default App;
